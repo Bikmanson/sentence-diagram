@@ -1,0 +1,48 @@
+{
+  "app.title": "Sentence Diagram",
+  "app.subtitle": "Reed–Kellogg syntactic diagrams",
+  "app.backToList": "← All diagrams",
+
+  "lang.uk": "UK",
+  "lang.ru": "RU",
+  "lang.en": "EN",
+
+  "list.title": "My diagrams",
+  "list.searchPlaceholder": "Search diagrams…",
+  "list.createNew": "Create new",
+  "list.empty": "No diagrams yet. Click \"Create new\" to get started.",
+  "list.noResults": "No matches found.",
+  "list.untitled": "Untitled",
+  "list.delete": "Delete",
+  "list.deleteConfirm": "Delete this diagram? This cannot be undone.",
+  "list.updated": "Updated",
+
+  "editor.reset": "Reset",
+  "editor.resetTitle": "Revert to original text",
+  "editor.undo": "Undo",
+  "editor.redo": "Redo",
+  "editor.commit": "Commit",
+  "editor.export": "Export ▾",
+  "editor.exportJson": "Export as JSON",
+  "editor.exportJpg": "Export as JPG",
+  "editor.openJson": "Open JSON…",
+  "editor.commitLabelPlaceholder": "Commit label",
+  "editor.commitSave": "Save",
+  "editor.commitCancel": "Cancel",
+  "editor.placeholder": "Я|кажу/вам !!що Ісус|говорить!! \\\\в храмі\\\\",
+  "editor.parseError": "⚠ {{message}}",
+
+  "status.exportedJson": "Exported JSON.",
+  "status.exportFailed": "Export failed: {{error}}",
+  "status.exportedJpg": "Exported JPG.",
+  "status.openFailed": "Open failed: {{error}}",
+  "status.documentOpened": "Document opened.",
+
+  "commit.empty": "No commits yet.",
+  "commit.loadTitle": "Load this commit into the editor",
+  "commit.renameTitle": "Rename label",
+  "commit.deleteTitle": "Delete commit",
+
+  "toolbar.insertTitle": "Insert {{label}} ({{symbol}})",
+  "diagram.empty": "Type an annotated sentence to see its diagram."
+}

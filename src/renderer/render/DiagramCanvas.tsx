@@ -10,6 +10,7 @@ import { DiagonalBranch } from './shapes/DiagonalBranch';
 import { ModifierStem } from './shapes/ModifierStem';
 import { ConjunctionConnector } from './shapes/ConjunctionConnector';
 import { WordLabel } from './shapes/WordLabel';
+import { useTranslation } from '../i18n/i18n';
 
 const MIN_SCALE = 0.25;
 const MAX_SCALE = 4;
@@ -42,10 +43,12 @@ export function DiagramCanvas({
   text: string;
   stageRef: RefObject<Konva.Stage>;
 }) {
+  const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 800, height: 600 });
   const [scale, setScale] = useState(1);
   const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
 
   const layout = useMemo(() => {
     const { tree } = parse(text);
@@ -89,11 +92,12 @@ export function DiagramCanvas({
   const isEmpty = layout.nodes.length === 0;
 
   return (
-    <div className="diagram-canvas" ref={containerRef}>
+    <div
+      className={isDragging ? 'diagram-canvas dragging' : 'diagram-canvas'}
+      ref={containerRef}
+    >
       {isEmpty && (
-        <div className="diagram-empty">
-          Type an annotated sentence to see its diagram.
-        </div>
+        <div className="diagram-empty">{t('diagram.empty')}</div>
       )}
       <Stage
         ref={stageRef}
@@ -105,7 +109,11 @@ export function DiagramCanvas({
         y={pos.y}
         draggable
         onWheel={handleWheel}
-        onDragEnd={(e) => setPos({ x: e.target.x(), y: e.target.y() })}
+        onDragStart={() => setIsDragging(true)}
+        onDragEnd={(e) => {
+          setIsDragging(false);
+          setPos({ x: e.target.x(), y: e.target.y() });
+        }}
       >
         <Layer>
           <Group>

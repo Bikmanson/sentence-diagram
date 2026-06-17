@@ -1,0 +1,48 @@
+{
+  "app.title": "Синтаксична діаграма",
+  "app.subtitle": "Діаграми Ріда–Келлога",
+  "app.backToList": "← Усі діаграми",
+
+  "lang.uk": "UK",
+  "lang.ru": "RU",
+  "lang.en": "EN",
+
+  "list.title": "Мої діаграми",
+  "list.searchPlaceholder": "Пошук діаграм…",
+  "list.createNew": "Створити нову",
+  "list.empty": "Діаграм ще немає. Натисніть «Створити нову», щоб почати.",
+  "list.noResults": "Нічого не знайдено.",
+  "list.untitled": "Без назви",
+  "list.delete": "Видалити",
+  "list.deleteConfirm": "Видалити цю діаграму? Цю дію не можна скасувати.",
+  "list.updated": "Оновлено",
+
+  "editor.reset": "Скинути",
+  "editor.resetTitle": "Повернутися до початкового тексту",
+  "editor.undo": "Скасувати",
+  "editor.redo": "Повторити",
+  "editor.commit": "Зберегти версію",
+  "editor.export": "Експорт ▾",
+  "editor.exportJson": "Експорт у JSON",
+  "editor.exportJpg": "Експорт у JPG",
+  "editor.openJson": "Відкрити JSON…",
+  "editor.commitLabelPlaceholder": "Назва версії",
+  "editor.commitSave": "Зберегти",
+  "editor.commitCancel": "Скасувати",
+  "editor.placeholder": "Я|кажу/вам !!що Ісус|говорить!! \\\\в храмі\\\\",
+  "editor.parseError": "⚠ {{message}}",
+
+  "status.exportedJson": "Експортовано JSON.",
+  "status.exportFailed": "Помилка експорту: {{error}}",
+  "status.exportedJpg": "Експортовано JPG.",
+  "status.openFailed": "Помилка відкриття: {{error}}",
+  "status.documentOpened": "Документ відкрито.",
+
+  "commit.empty": "Версій ще немає.",
+  "commit.loadTitle": "Завантажити цю версію в редактор",
+  "commit.renameTitle": "Перейменувати",
+  "commit.deleteTitle": "Видалити версію",
+
+  "toolbar.insertTitle": "Вставити {{label}} ({{symbol}})",
+  "diagram.empty": "Введіть розмічений текст, щоб побачити діаграму."
+}

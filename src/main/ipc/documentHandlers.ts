@@ -2,7 +2,14 @@ import { dialog, ipcMain, type BrowserWindow } from 'electron';
 import { promises as fs } from 'node:fs';
 import { IpcChannels } from '../../shared/ipcChannels';
 import type { BridgeResult, DiagramDocument } from '../../shared/documentSchema';
-import { readDocument, scheduleAutosave } from '../storage';
+import {
+  deleteDocumentById,
+  listDocuments,
+  readDocument,
+  readDocumentById,
+  scheduleAutosave,
+  writeDocumentById
+} from '../storage';
 
 /**
  * Registers all document-related IPC handlers. `getWindow` resolves the window
@@ -99,6 +106,41 @@ export function registerDocumentHandlers(
         const base64 = dataUrl.replace(/^data:image\/\w+;base64,/, '');
         await fs.writeFile(result.filePath, Buffer.from(base64, 'base64'));
         return { ok: true, path: result.filePath };
+      } catch (err) {
+        return { ok: false, error: String(err) };
+      }
+    }
+  );
+
+  ipcMain.handle(IpcChannels.listDocuments, async (): Promise<DiagramDocument[]> => {
+    return listDocuments();
+  });
+
+  ipcMain.handle(
+    IpcChannels.getDocument,
+    async (_evt, id: string): Promise<DiagramDocument | null> => {
+      return readDocumentById(id);
+    }
+  );
+
+  ipcMain.handle(
+    IpcChannels.saveDocumentById,
+    async (_evt, doc: DiagramDocument): Promise<BridgeResult> => {
+      try {
+        await writeDocumentById(doc);
+        return { ok: true };
+      } catch (err) {
+        return { ok: false, error: String(err) };
+      }
+    }
+  );
+
+  ipcMain.handle(
+    IpcChannels.deleteDocument,
+    async (_evt, id: string): Promise<BridgeResult> => {
+      try {
+        await deleteDocumentById(id);
+        return { ok: true };
       } catch (err) {
         return { ok: false, error: String(err) };
       }
