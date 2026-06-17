@@ -1,0 +1,61 @@
+import {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useRef
+} from 'react';
+import { useHistoryStore } from '../history/useHistoryStore';
+
+export interface EditorApi {
+  /** Inserts text at the caret, leaving the caret at `caretOffset` within it. */
+  insert(text: string, caretOffset: number): void;
+  focus(): void;
+}
+
+export const TextEditor = forwardRef<EditorApi, { invalid: boolean }>(
+  function TextEditor({ invalid }, ref) {
+    const currentText = useHistoryStore((s) => s.currentText);
+    const setText = useHistoryStore((s) => s.setText);
+
+    const taRef = useRef<HTMLTextAreaElement>(null);
+    const pendingCaret = useRef<number | null>(null);
+
+    // Restore the caret after a programmatic insert re-renders the textarea.
+    useEffect(() => {
+      if (pendingCaret.current !== null && taRef.current) {
+        const caret = pendingCaret.current;
+        pendingCaret.current = null;
+        taRef.current.focus();
+        taRef.current.setSelectionRange(caret, caret);
+      }
+    }, [currentText]);
+
+    useImperativeHandle(ref, () => ({
+      insert(text: string, caretOffset: number) {
+        const ta = taRef.current;
+        const value = useHistoryStore.getState().currentText;
+        const start = ta ? ta.selectionStart : value.length;
+        const end = ta ? ta.selectionEnd : value.length;
+        const next = value.slice(0, start) + text + value.slice(end);
+        pendingCaret.current = start + caretOffset;
+        setText(next);
+      },
+      focus() {
+        taRef.current?.focus();
+      }
+    }));
+
+    return (
+      <div className="text-editor">
+        <textarea
+          ref={taRef}
+          className={invalid ? 'editor-area invalid' : 'editor-area'}
+          spellCheck={false}
+          value={currentText}
+          placeholder="Я|кажу/вам !!що Ісус|говорить!! \\в храмі\\"
+          onChange={(e) => setText(e.target.value)}
+        />
+      </div>
+    );
+  }
+);

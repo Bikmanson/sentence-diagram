@@ -1,0 +1,9 @@
+{
+  "subjectVerbBoundary": { "symbol": "|", "type": "point", "label": "Subject / Verb" },
+  "verbObjectBoundary": { "symbol": "/", "type": "point", "label": "Verb / Direct Object" },
+  "indirectObjectBoundary": { "symbol": "\\", "type": "point", "label": "Indirect Object" },
+  "modifier": { "open": "!", "close": "!", "type": "paired", "label": "Modifier (adj/adverb)" },
+  "subordinateClause": { "open": "!!", "close": "!!", "type": "paired", "label": "Subordinate Clause" },
+  "prepositionalPhrase": { "open": "\\\\", "close": "\\\\", "type": "paired", "label": "Prepositional Phrase" },
+  "conjunction": { "open": "&", "close": "&", "type": "paired", "label": "Conjunction" }
+}
