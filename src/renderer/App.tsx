@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type Konva from 'konva';
+import type { DiagramDocument } from '../shared/documentSchema';
 import { useHistoryStore } from './history/useHistoryStore';
 import { CommitList } from './history/CommitList';
 import { TextEditor, type EditorApi } from './editor/TextEditor';
@@ -10,6 +11,24 @@ import { exportJson } from './export/exportJson';
 import { exportJpg } from './export/exportJpg';
 
 const AUTOSAVE_DEBOUNCE_MS = 500;
+const LOCAL_STORAGE_KEY = 'sentence-diagram:autosave';
+
+/** Browser fallback persistence used when the Electron bridge is absent. */
+function loadFromLocalStorage(): DiagramDocument | null {
+  try {
+    const raw = window.localStorage.getItem(LOCAL_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as DiagramDocument) : null;
+  } catch {
+    return null;
+  }
+}
+function saveToLocalStorage(doc: DiagramDocument): void {
+  try {
+    window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(doc));
+  } catch {
+    /* storage full / unavailable — ignore */
+  }
+}
 
 export function App() {
   const editorRef = useRef<EditorApi>(null);
@@ -33,12 +52,15 @@ export function App() {
 
   const parseResult = useMemo(() => parse(currentText), [currentText]);
 
-  // Load the autosaved document on launch.
+  // Load the autosaved document on launch. Uses Electron when available, else
+  // falls back to localStorage so the browser-only preview persists too.
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
-        const doc = await window.electronApi?.loadDocument();
+        const doc = window.electronApi
+          ? await window.electronApi.loadDocument()
+          : loadFromLocalStorage();
         if (!cancelled && doc) hydrate(doc);
       } catch {
         /* start fresh on any load error */
@@ -56,7 +78,11 @@ export function App() {
     if (!hydrated) return;
     const timer = setTimeout(() => {
       const doc = useHistoryStore.getState().toDocument();
-      void window.electronApi?.saveDocument(doc);
+      if (window.electronApi) {
+        void window.electronApi.saveDocument(doc);
+      } else {
+        saveToLocalStorage(doc);
+      }
     }, AUTOSAVE_DEBOUNCE_MS);
     return () => clearTimeout(timer);
   }, [hydrated, currentText, commits]);

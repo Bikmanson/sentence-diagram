@@ -37,10 +37,44 @@ automatically:
 - a TypeScript watcher that compiles the Electron main/preload process,
 - the Electron app itself, pointed at the dev server.
 
-> On Linux you need a graphical session. If you are on a headless machine you
-> can run it under a virtual display with `xvfb-run -a npm run dev`.
+> The full desktop app needs a real graphical session. On a **headless machine,
+> GitHub Codespace, or remote container** there is no display (and Electron's
+> native GUI libraries are usually missing — e.g. `libatk-1.0.so.0`), so
+> `npm run dev` cannot open a window. Use the browser mode below instead.
 
 To stop the app, close the window or press `Ctrl+C` in the terminal.
+
+## Run in a browser (GitHub Codespaces / no display)
+
+The editor, parser, layout, live diagram, undo/redo, and commits are all plain
+web code — only file persistence and export use Electron. So you can run **just
+the UI in a browser** with no desktop window:
+
+```bash
+npm install      # first time only
+npm run dev:web   # starts Vite on http://localhost:5173 (bound to 0.0.0.0)
+```
+
+In a Codespace, open the **Ports** tab and click the forwarded URL for port
+**5173** (or accept the "Open in Browser" toast). The app loads in your browser.
+
+What works in browser mode:
+
+- ✅ Typing/annotating, the live diagram, zoom/pan, toolbar, undo/redo, commits
+- ✅ Autosave + reload — persisted to the browser's `localStorage`
+- ✅ **Export as JSON / JPG** — downloaded as normal browser files
+
+What's different from the desktop build:
+
+- "Open JSON…" (the native open-file picker) is desktop-only and is a no-op in
+  the browser.
+- Persistence is per-browser `localStorage` instead of a file in your user-data
+  folder.
+
+> Want the *actual* Electron window in a Codespace anyway? You'd have to
+> `apt-get install` Electron's GUI libraries, run it under `xvfb`, and view it
+> through a VNC/noVNC bridge. The browser mode above is far simpler and shows
+> the same UI.
 
 ## Using the app
 
