@@ -4,7 +4,11 @@ export const IpcChannels = {
   saveDocument: 'document:save',
   openDocumentFile: 'document:open',
   exportJson: 'export:json',
-  exportJpg: 'export:jpg'
+  exportJpg: 'export:jpg',
+  listDocuments: 'documents:list',
+  getDocument: 'documents:get',
+  saveDocumentById: 'documents:save',
+  deleteDocument: 'documents:delete'
 } as const;
 
 export type IpcChannel = (typeof IpcChannels)[keyof typeof IpcChannels];

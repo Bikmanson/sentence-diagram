@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { useHistoryStore } from './useHistoryStore';
 import { relativeTime } from './relativeTime';
+import { useTranslation } from '../i18n/i18n';
 
 export function CommitList() {
+  const { t } = useTranslation();
   const commits = useHistoryStore((s) => s.commits);
   const loadCommit = useHistoryStore((s) => s.loadCommit);
   const renameCommit = useHistoryStore((s) => s.renameCommit);
@@ -12,7 +14,7 @@ export function CommitList() {
   const [draft, setDraft] = useState('');
 
   if (commits.length === 0) {
-    return <div className="commit-empty">No commits yet.</div>;
+    return <div className="commit-empty">{t('commit.empty')}</div>;
   }
 
   function commitEdit(id: string) {
@@ -40,7 +42,7 @@ export function CommitList() {
             <button
               type="button"
               className="commit-load"
-              title="Load this commit into the editor"
+              title={t('commit.loadTitle')}
               onClick={() => loadCommit(c.id)}
             >
               <span className="commit-label">{c.label}</span>
@@ -51,7 +53,7 @@ export function CommitList() {
             <button
               type="button"
               className="icon-btn"
-              title="Rename label"
+              title={t('commit.renameTitle')}
               onClick={() => {
                 setEditingId(c.id);
                 setDraft(c.label);
@@ -62,7 +64,7 @@ export function CommitList() {
             <button
               type="button"
               className="icon-btn"
-              title="Delete commit"
+              title={t('commit.deleteTitle')}
               onClick={() => deleteCommit(c.id)}
             >
               🗑

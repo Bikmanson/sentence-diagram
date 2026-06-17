@@ -1,0 +1,48 @@
+{
+  "app.title": "Синтаксическая диаграмма",
+  "app.subtitle": "Диаграммы Рида–Келлогга",
+  "app.backToList": "← Все диаграммы",
+
+  "lang.uk": "UK",
+  "lang.ru": "RU",
+  "lang.en": "EN",
+
+  "list.title": "Мои диаграммы",
+  "list.searchPlaceholder": "Поиск диаграмм…",
+  "list.createNew": "Создать новую",
+  "list.empty": "Диаграмм пока нет. Нажмите «Создать новую», чтобы начать.",
+  "list.noResults": "Ничего не найдено.",
+  "list.untitled": "Без названия",
+  "list.delete": "Удалить",
+  "list.deleteConfirm": "Удалить эту диаграмму? Это действие нельзя отменить.",
+  "list.updated": "Обновлено",
+
+  "editor.reset": "Сбросить",
+  "editor.resetTitle": "Вернуться к исходному тексту",
+  "editor.undo": "Отменить",
+  "editor.redo": "Повторить",
+  "editor.commit": "Сохранить версию",
+  "editor.export": "Экспорт ▾",
+  "editor.exportJson": "Экспорт в JSON",
+  "editor.exportJpg": "Экспорт в JPG",
+  "editor.openJson": "Открыть JSON…",
+  "editor.commitLabelPlaceholder": "Название версии",
+  "editor.commitSave": "Сохранить",
+  "editor.commitCancel": "Отмена",
+  "editor.placeholder": "Я|говорю/вам !!что Иисус|говорит!! \\\\в храме\\\\",
+  "editor.parseError": "⚠ {{message}}",
+
+  "status.exportedJson": "Экспортировано в JSON.",
+  "status.exportFailed": "Ошибка экспорта: {{error}}",
+  "status.exportedJpg": "Экспортировано в JPG.",
+  "status.openFailed": "Ошибка открытия: {{error}}",
+  "status.documentOpened": "Документ открыт.",
+
+  "commit.empty": "Версий пока нет.",
+  "commit.loadTitle": "Загрузить эту версию в редактор",
+  "commit.renameTitle": "Переименовать",
+  "commit.deleteTitle": "Удалить версию",
+
+  "toolbar.insertTitle": "Вставить {{label}} ({{symbol}})",
+  "diagram.empty": "Введите размеченный текст, чтобы увидеть диаграмму."
+}

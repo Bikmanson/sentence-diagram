@@ -5,6 +5,7 @@ import {
   useRef
 } from 'react';
 import { useHistoryStore } from '../history/useHistoryStore';
+import { useTranslation } from '../i18n/i18n';
 
 export interface EditorApi {
   /** Inserts text at the caret, leaving the caret at `caretOffset` within it. */
@@ -16,6 +17,7 @@ export const TextEditor = forwardRef<EditorApi, { invalid: boolean }>(
   function TextEditor({ invalid }, ref) {
     const currentText = useHistoryStore((s) => s.currentText);
     const setText = useHistoryStore((s) => s.setText);
+    const { t } = useTranslation();
 
     const taRef = useRef<HTMLTextAreaElement>(null);
     const pendingCaret = useRef<number | null>(null);
@@ -52,7 +54,7 @@ export const TextEditor = forwardRef<EditorApi, { invalid: boolean }>(
           className={invalid ? 'editor-area invalid' : 'editor-area'}
           spellCheck={false}
           value={currentText}
-          placeholder="Я|кажу/вам !!що Ісус|говорить!! \\в храмі\\"
+          placeholder={t('editor.placeholder')}
           onChange={(e) => setText(e.target.value)}
         />
       </div>

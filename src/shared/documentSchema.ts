@@ -82,6 +82,14 @@ export interface ElectronBridgeApi {
   exportJson(doc: DiagramDocument): Promise<BridgeResult>;
   /** Writes a JPG (from a data URL) to a user-chosen .jpg path. */
   exportJpg(dataUrl: string): Promise<BridgeResult>;
+  /** Lists every saved diagram document. */
+  listDocuments(): Promise<DiagramDocument[]>;
+  /** Reads a single diagram document by id, or null if absent. */
+  getDocument(id: string): Promise<DiagramDocument | null>;
+  /** Creates or updates a diagram document, keyed by its id. */
+  saveDocumentById(doc: DiagramDocument): Promise<BridgeResult>;
+  /** Permanently removes a diagram document by id. */
+  deleteDocument(id: string): Promise<BridgeResult>;
 }
 
 declare global {
