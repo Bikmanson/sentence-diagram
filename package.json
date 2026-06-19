@@ -5,6 +5,9 @@
   "author": "Sentence Diagram",
   "license": "MIT",
   "private": true,
+  "engines": {
+    "node": ">=18"
+  },
   "main": "dist-electron/main/main.js",
   "scripts": {
     "dev": "concurrently -k -n vite,main,electron -c blue,yellow,green \"npm:dev:renderer\" \"npm:dev:main\" \"npm:dev:electron\"",
