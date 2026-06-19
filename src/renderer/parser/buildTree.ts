@@ -30,12 +30,18 @@ export function parse(input: string): ParseResult {
     let lastWord: BaselineWord | null = null;
     let pending: GrammarNode[] = [];
 
-    const addWord = (text: string): BaselineWord => {
+    const addWord = (
+      text: string,
+      sourceStart?: number,
+      sourceEnd?: number
+    ): BaselineWord => {
       const word: BaselineWord = {
         id: cryptoRandomId(),
         text,
         role,
-        branches: []
+        branches: [],
+        sourceStart,
+        sourceEnd
       };
       if (pending.length > 0) {
         word.branches.push(...pending);
@@ -54,7 +60,7 @@ export function parse(input: string): ParseResult {
       }
 
       if (t.type === 'word') {
-        lastWord = addWord(t.value);
+        lastWord = addWord(t.value, t.index, t.index + t.value.length);
         pos += 1;
         continue;
       }

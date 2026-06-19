@@ -14,7 +14,6 @@ export function AppHeader({ showBack = false }: { showBack?: boolean }) {
           </Link>
         )}
         <h1>{t('app.title')}</h1>
-        <span className="app-subtitle">{t('app.subtitle')}</span>
       </div>
       <LanguageSwitcher />
     </header>

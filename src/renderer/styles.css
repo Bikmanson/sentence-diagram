@@ -8,6 +8,7 @@
   --accent: #6ea8fe;
   --warn: #d9a441;
   --danger: #d96a6a;
+  --success: #5cb88a;
   --paper: #fbfbf7;
 }
 
@@ -53,10 +54,6 @@ body {
   font-size: 16px;
   margin: 0;
   font-weight: 600;
-}
-.app-subtitle {
-  font-size: 12px;
-  color: var(--muted);
 }
 .back-link {
   font-size: 13px;
@@ -201,6 +198,7 @@ body {
   color: var(--text);
   cursor: pointer;
   font-size: 13px;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 .history-buttons button:hover:not(:disabled) {
   border-color: var(--accent);
@@ -208,6 +206,14 @@ body {
 .history-buttons button:disabled {
   opacity: 0.4;
   cursor: default;
+}
+.icon-arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  font-size: 16px;
+  line-height: 1;
 }
 
 .export-menu {
@@ -257,6 +263,22 @@ body {
   border-radius: 6px;
   color: var(--text);
   cursor: pointer;
+  transition: filter 0.15s ease;
+}
+.commit-prompt button:hover {
+  filter: brightness(1.08);
+}
+.commit-save {
+  background: var(--success) !important;
+  border-color: var(--success) !important;
+  color: #0f1a14 !important;
+  font-weight: 600;
+}
+.commit-cancel {
+  background: var(--danger) !important;
+  border-color: var(--danger) !important;
+  color: #1a0f0f !important;
+  font-weight: 600;
 }
 
 .commit-empty {
@@ -321,14 +343,15 @@ body {
   background: transparent;
   border: none;
   cursor: pointer;
-  font-size: 13px;
-  padding: 4px;
-  border-radius: 4px;
+  font-size: 14px;
+  padding: 6px;
+  border-radius: 6px;
   color: var(--muted);
+  transition: color 0.15s ease, background 0.15s ease;
 }
 .icon-btn:hover {
   color: var(--text);
-  background: var(--panel);
+  background: var(--panel-2);
 }
 
 .status-toast {
@@ -426,6 +449,31 @@ body {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 4px 6px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.diagram-row:hover {
+  border-color: var(--accent);
+}
+.diagram-actions {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.list-rename {
+  flex: 1;
+  padding: 10px 8px;
+  background: var(--panel-2);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+.hl {
+  background: rgba(110, 168, 254, 0.28);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
 }
 .diagram-open {
   flex: 1;
@@ -450,4 +498,65 @@ body {
   font-size: 12px;
   color: var(--muted);
   white-space: nowrap;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 24px;
+}
+.modal-panel {
+  width: 100%;
+  max-width: 380px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+.modal-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.modal-message {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.modal-actions button {
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  cursor: pointer;
+  transition: filter 0.15s ease, border-color 0.15s ease;
+}
+.btn-cancel {
+  background: var(--panel-2);
+  color: var(--text);
+}
+.btn-cancel:hover {
+  border-color: var(--accent);
+}
+.btn-danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #1a0f0f;
+  font-weight: 600;
+}
+.btn-danger:hover {
+  filter: brightness(1.08);
 }

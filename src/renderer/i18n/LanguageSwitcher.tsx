@@ -1,6 +1,6 @@
 import { useTranslation, type Lang } from './i18n';
 
-const LANGS: Lang[] = ['uk', 'ru', 'en'];
+const LANGS: Lang[] = ['uk', 'en', 'ru'];
 
 export function LanguageSwitcher() {
   const { lang, setLang, t } = useTranslation();

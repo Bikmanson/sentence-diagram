@@ -87,12 +87,13 @@ export const toolbarItems: ToolbarItem[] = Object.entries(map).map(
         caretOffset: entry.symbol.length
       };
     }
-    // Paired: insert open+close and drop the caret between them.
+    // Paired: insert a single marker. The tokenizer toggles open vs. close via
+    // its stack, so one click opens the span and the next click closes it.
     return {
       key,
       label: entry.label,
       type: 'paired' as const,
-      insert: entry.open + entry.close,
+      insert: entry.open,
       caretOffset: entry.open.length
     };
   }

@@ -27,7 +27,6 @@ export function DiagramEditorPage() {
   const currentText = useHistoryStore((s) => s.currentText);
   const undo = useHistoryStore((s) => s.undo);
   const redo = useHistoryStore((s) => s.redo);
-  const reset = useHistoryStore((s) => s.reset);
   const addCommit = useHistoryStore((s) => s.addCommit);
   const hydrate = useHistoryStore((s) => s.hydrate);
   const canUndo = useHistoryStore((s) => s.undoStack.length > 0);
@@ -39,6 +38,7 @@ export function DiagramEditorPage() {
   const [commitLabel, setCommitLabel] = useState('');
   const [exportOpen, setExportOpen] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
+  const [caretPos, setCaretPos] = useState<number | null>(null);
 
   const parseResult = useMemo(() => parse(currentText), [currentText]);
   const layout = useMemo(() => layoutTree(parseResult.tree), [parseResult]);
@@ -98,6 +98,15 @@ export function DiagramEditorPage() {
     window.setTimeout(() => setStatus(null), 2600);
   }
 
+  function toggleCommitting() {
+    setCommitting((open) => {
+      const next = !open;
+      // Prefill the suggested default so the user sees/can edit "Version N".
+      if (next) setCommitLabel(`Version ${commits.length + 1}`);
+      return next;
+    });
+  }
+
   function confirmCommit() {
     addCommit(commitLabel);
     setCommitLabel('');
@@ -125,19 +134,6 @@ export function DiagramEditorPage() {
     }
   }
 
-  async function handleOpenFile() {
-    setExportOpen(false);
-    try {
-      const doc = await window.electronApi?.openDocumentFile();
-      if (doc) {
-        hydrate(doc);
-        flashStatus(t('status.documentOpened'));
-      }
-    } catch (err) {
-      flashStatus(t('status.openFailed', { error: String(err) }));
-    }
-  }
-
   return (
     <div className="app">
       <AppHeader showBack />
@@ -147,7 +143,11 @@ export function DiagramEditorPage() {
           <Toolbar editorRef={editorRef} />
 
           <div className="editor-wrap">
-            <TextEditor ref={editorRef} invalid={!parseResult.isValid} />
+            <TextEditor
+              ref={editorRef}
+              invalid={!parseResult.isValid}
+              onCaretChange={setCaretPos}
+            />
             {!parseResult.isValid && (
               <div className="parse-warning" title={parseResult.error}>
                 {t('editor.parseError', { message: parseResult.error ?? '' })}
@@ -157,16 +157,27 @@ export function DiagramEditorPage() {
 
           <div className="history-panel">
             <div className="history-buttons">
-              <button type="button" onClick={reset} title={t('editor.resetTitle')}>
-                {t('editor.reset')}
+              <button
+                type="button"
+                className="icon-arrow-btn"
+                onClick={undo}
+                disabled={!canUndo}
+                title={t('editor.undo')}
+                aria-label={t('editor.undo')}
+              >
+                ↶
               </button>
-              <button type="button" onClick={undo} disabled={!canUndo}>
-                {t('editor.undo')}
+              <button
+                type="button"
+                className="icon-arrow-btn"
+                onClick={redo}
+                disabled={!canRedo}
+                title={t('editor.redo')}
+                aria-label={t('editor.redo')}
+              >
+                ↷
               </button>
-              <button type="button" onClick={redo} disabled={!canRedo}>
-                {t('editor.redo')}
-              </button>
-              <button type="button" onClick={() => setCommitting((v) => !v)}>
+              <button type="button" onClick={toggleCommitting}>
                 {t('editor.commit')}
               </button>
               <div className="export-menu">
@@ -180,9 +191,6 @@ export function DiagramEditorPage() {
                     </button>
                     <button type="button" onClick={handleExportJpg}>
                       {t('editor.exportJpg')}
-                    </button>
-                    <button type="button" onClick={handleOpenFile}>
-                      {t('editor.openJson')}
                     </button>
                   </div>
                 )}
@@ -201,10 +209,18 @@ export function DiagramEditorPage() {
                     if (e.key === 'Escape') setCommitting(false);
                   }}
                 />
-                <button type="button" onClick={confirmCommit}>
+                <button
+                  type="button"
+                  className="commit-save"
+                  onClick={confirmCommit}
+                >
                   {t('editor.commitSave')}
                 </button>
-                <button type="button" onClick={() => setCommitting(false)}>
+                <button
+                  type="button"
+                  className="commit-cancel"
+                  onClick={() => setCommitting(false)}
+                >
                   {t('editor.commitCancel')}
                 </button>
               </div>
@@ -217,7 +233,7 @@ export function DiagramEditorPage() {
         </section>
 
         <section className="right-panel">
-          <DiagramCanvas text={currentText} stageRef={stageRef} />
+          <DiagramCanvas text={currentText} stageRef={stageRef} caretPos={caretPos} />
         </section>
       </div>
     </div>

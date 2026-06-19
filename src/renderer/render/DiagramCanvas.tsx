@@ -10,6 +10,8 @@ import { DiagonalBranch } from './shapes/DiagonalBranch';
 import { ModifierStem } from './shapes/ModifierStem';
 import { ConjunctionConnector } from './shapes/ConjunctionConnector';
 import { WordLabel } from './shapes/WordLabel';
+import { CaretMarker } from './shapes/CaretMarker';
+import type { DiagramNode } from '../layout/types';
 import { useTranslation } from '../i18n/i18n';
 
 const MIN_SCALE = 0.25;
@@ -36,12 +38,33 @@ function EdgeShape({ edge }: { edge: DiagramEdge }) {
   }
 }
 
+/** Finds the word the caret sits in, or the nearest word it follows. */
+function findActiveNode(
+  nodes: DiagramNode[],
+  caretPos: number | null
+): DiagramNode | null {
+  if (caretPos === null) return null;
+  let best: DiagramNode | null = null;
+  for (const n of nodes) {
+    if (n.sourceStart === undefined || n.sourceEnd === undefined) continue;
+    // Caret inside (or at either edge of) the word wins outright.
+    if (caretPos >= n.sourceStart && caretPos <= n.sourceEnd) return n;
+    // Otherwise track the closest word the caret has already passed.
+    if (n.sourceStart <= caretPos) {
+      if (!best || n.sourceStart > (best.sourceStart ?? -1)) best = n;
+    }
+  }
+  return best;
+}
+
 export function DiagramCanvas({
   text,
-  stageRef
+  stageRef,
+  caretPos = null
 }: {
   text: string;
   stageRef: RefObject<Konva.Stage>;
+  caretPos?: number | null;
 }) {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -50,10 +73,25 @@ export function DiagramCanvas({
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
 
+  const [blinkOn, setBlinkOn] = useState(true);
+
   const layout = useMemo(() => {
     const { tree } = parse(text);
     return layoutTree(tree);
   }, [text]);
+
+  const activeNode = useMemo(
+    () => findActiveNode(layout.nodes, caretPos),
+    [layout.nodes, caretPos]
+  );
+
+  // Blink the caret; reset to visible whenever the caret moves.
+  useEffect(() => {
+    setBlinkOn(true);
+    if (!activeNode) return;
+    const id = window.setInterval(() => setBlinkOn((v) => !v), 530);
+    return () => window.clearInterval(id);
+  }, [activeNode, caretPos]);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -126,6 +164,9 @@ export function DiagramCanvas({
               fill="#fbfbf7"
               listening={false}
             />
+            {activeNode && caretPos !== null && (
+              <CaretMarker node={activeNode} caretPos={caretPos} blinkOn={blinkOn} />
+            )}
             {layout.edges.map((edge) => (
               <EdgeShape key={edge.id} edge={edge} />
             ))}
