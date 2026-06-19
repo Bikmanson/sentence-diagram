@@ -12,6 +12,8 @@ export interface CommitSnapshot {
 
 export interface DiagramDocument {
   id: string;
+  /** Optional custom name; when set it overrides the auto-derived title. */
+  name?: string;
   createdAt: string; // ISO-8601
   updatedAt: string; // ISO-8601
   originalText: string; // text as first pasted/typed in this session (Reset target)

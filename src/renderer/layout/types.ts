@@ -9,6 +9,9 @@ export interface DiagramNode {
   y: number; // baseline y
   width: number;
   fontSize: number;
+  /** Source character range this word covers, for caret mapping. */
+  sourceStart?: number;
+  sourceEnd?: number;
 }
 
 export type EdgeType =

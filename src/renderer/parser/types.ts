@@ -56,6 +56,10 @@ export interface BaselineWord {
   role: Role;
   /** Modifier / clause / prepPhrase / conjunction branches anchored here. */
   branches: GrammarNode[];
+  /** Character offset of this word's first glyph in the source text. */
+  sourceStart?: number;
+  /** Character offset just past this word's last glyph in the source text. */
+  sourceEnd?: number;
 }
 
 /** A baseline level: the root sentence or any nested paired span. */

@@ -6,7 +6,7 @@ import type { DiagramEdge, DiagramLayout, DiagramNode, EdgeType, LevelBox } from
 const FONT = 18;
 const CHAR_W = 0.62; // approximate average glyph width as a fraction of FONT
 const MIN_WORD_W = FONT; // minimum cell width for very short / empty words
-const WORD_GAP = 28; // horizontal gap between adjacent baseline words
+const WORD_GAP = 12; // horizontal gap between adjacent baseline words (≈ one space)
 const LEFT_MARGIN = 48;
 const TOP_MARGIN = 64;
 const RIGHT_PAD = 56;
@@ -130,7 +130,9 @@ function layoutLevel(node: GrammarNode): LevelBox {
       x: leftX,
       y: 0,
       width: ww,
-      fontSize: FONT
+      fontSize: FONT,
+      sourceStart: word.sourceStart,
+      sourceEnd: word.sourceEnd
     });
     for (const bn of branchNodes) nodes.push(translateNode(bn, leftX, 0));
     for (const be of branchEdges) edges.push(translateEdge(be, leftX, 0));

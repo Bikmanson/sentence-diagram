@@ -98,7 +98,8 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
   addCommit(label) {
     const snapshot: CommitSnapshot = {
       id: cryptoRandomId(),
-      label: label.trim() || 'Untitled',
+      // Default unnamed commits to "Version N", counting all versions from 1.
+      label: label.trim() || `Version ${get().commits.length + 1}`,
       createdAt: new Date().toISOString(),
       text: get().currentText
     };

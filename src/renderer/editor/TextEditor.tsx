@@ -13,14 +13,21 @@ export interface EditorApi {
   focus(): void;
 }
 
-export const TextEditor = forwardRef<EditorApi, { invalid: boolean }>(
-  function TextEditor({ invalid }, ref) {
+export const TextEditor = forwardRef<
+  EditorApi,
+  { invalid: boolean; onCaretChange?: (pos: number) => void }
+>(
+  function TextEditor({ invalid, onCaretChange }, ref) {
     const currentText = useHistoryStore((s) => s.currentText);
     const setText = useHistoryStore((s) => s.setText);
     const { t } = useTranslation();
 
     const taRef = useRef<HTMLTextAreaElement>(null);
     const pendingCaret = useRef<number | null>(null);
+
+    const reportCaret = () => {
+      if (taRef.current) onCaretChange?.(taRef.current.selectionStart);
+    };
 
     // Restore the caret after a programmatic insert re-renders the textarea.
     useEffect(() => {
@@ -29,8 +36,9 @@ export const TextEditor = forwardRef<EditorApi, { invalid: boolean }>(
         pendingCaret.current = null;
         taRef.current.focus();
         taRef.current.setSelectionRange(caret, caret);
+        onCaretChange?.(caret);
       }
-    }, [currentText]);
+    }, [currentText, onCaretChange]);
 
     useImperativeHandle(ref, () => ({
       insert(text: string, caretOffset: number) {
@@ -55,7 +63,14 @@ export const TextEditor = forwardRef<EditorApi, { invalid: boolean }>(
           spellCheck={false}
           value={currentText}
           placeholder={t('editor.placeholder')}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => {
+            setText(e.target.value);
+            reportCaret();
+          }}
+          onSelect={reportCaret}
+          onClick={reportCaret}
+          onKeyUp={reportCaret}
+          onFocus={reportCaret}
         />
       </div>
     );
