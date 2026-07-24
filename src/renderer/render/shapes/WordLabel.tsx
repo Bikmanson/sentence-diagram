@@ -11,6 +11,7 @@ export function WordLabel({ node }: { node: DiagramNode }) {
       y={node.y - node.fontSize - 2}
       width={node.width}
       align="center"
+      wrap="none"
       fontSize={node.fontSize}
       fontFamily="'Georgia', 'Times New Roman', serif"
       fill="#1a1a1f"
